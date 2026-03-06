@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://telematics_user:supersecretpassword@postgres:5432/telematics_db
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: telematics_user
+      POSTGRES_PASSWORD: supersecretpassword
+      POSTGRES_DB: telematics_db
+    ports:
+      - "5432:5432"
