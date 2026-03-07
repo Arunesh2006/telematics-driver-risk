@@ -24,8 +24,11 @@ Deep-dive analytics showing real-time speed variations and acceleration profiles
 ![Risk Analytics](assets/telemetry_analytics.png)
 
 ### 3. Mobile Telemetry Ingestion
-Native mobile integration showing real-time data streaming from the vehicle to the FastAPI backend.
-![Mobile App Ingestion](assets/mobile_app.png)
+Native mobile integration showcasing robust telemetry handling. We utilize a side-by-side comparison to demonstrate the architecture's ability to queue data locally during network outages and synchronize with the FastAPI backend once connectivity is restored.
+
+| **Live Streaming (Online)** | **Local Queuing (Offline)** |
+| :---: | :---: |
+| <img src="assets/mobile_online.png" width="320" /> | <img src="assets/mobile_offline.png" width="320" /> |
 
 ## 🏗️ System Architecture
 
