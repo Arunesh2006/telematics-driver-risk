@@ -32,12 +32,17 @@ Native mobile integration showcasing robust telemetry handling. We utilize a sid
 
 ## 🏗️ System Architecture
 
-The project is divided into three core Dockerized services:
+The project is designed as a **Hybrid Edge-Cloud Telematics System**. It utilizes a mobile device as an **Edge Gateway** to bridge vehicle-level data (CAN Bus) to a containerized cloud backend.
 
-1. **FastAPI Backend (`/api`)**: High-throughput REST API that validates and ingests incoming JSON payloads from fleet vehicles/mobile devices.
-2. **PostgreSQL Database**: Relational storage utilizing SQLAlchemy ORM. The schema is normalized into `Drivers`, `Trips`, and `TelemetryData` (storing timestamped lat/lon, speed, and accelerometer data).
-3. **Streamlit Command Center**: A purely Pythonic frontend connected directly to the database, rendering dynamic Plotly gauges for speed/risk analysis and Folium-powered HTML maps for geospatial route tracing.
+![System Architecture Diagram](assets/mermaid-diagram.png)
 
+### Core Microservices
+1. **Vehicle Edge Layer (Mobile Gateway):** Bridges the vehicle's **OBD-II port** via Bluetooth (ELM327). It performs initial edge processing to filter noise and manages an **Offline Queue** for data resilience during network drops.
+2. **FastAPI Backend (`/api`):** A high-throughput REST API that handles mTLS-authenticated telemetry ingestion, Pydantic schema validation, and database session management.
+3. **Data Platform (PostgreSQL + PostGIS):** Relational storage utilizing SQLAlchemy ORM. It is optimized for time-series sensor data and geospatial route storage using normalized `Drivers`, `Trips`, and `TelemetryData` tables.
+4. **Diagnostic & Scoring Engine:** Asynchronous background workers that interpret **OBD-II Diagnostic Trouble Codes (DTCs)** and calculate real-time **Driver Risk Scores** based on high-frequency accelerometer data.
+5. **Streamlit Command Center:** A Pythonic frontend rendering dynamic Plotly gauges for risk analysis and custom HTML-compiled **Folium maps** to bypass containerized WebGL rendering limitations.
+   
 ## ✨ Key Features & Technical Achievements
 
 * **Robust Data Ingestion:** Engineered a `/api/telematics` endpoint capable of receiving continuous GPS streams and gracefully handling database session management.
