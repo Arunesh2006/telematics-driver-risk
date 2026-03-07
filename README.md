@@ -34,7 +34,7 @@ Native mobile integration showcasing robust telemetry handling. We utilize a sid
 
 The project is designed as a **Hybrid Edge-Cloud Telematics System**. It utilizes a mobile device as an **Edge Gateway** to bridge vehicle-level data (CAN Bus) to a containerized cloud backend.
 
-![System Architecture Diagram](assets/mermaid-diagram(1).png)
+![System Architecture Diagram](assets/mermaid-diagram (1).png)
 
 ### Core Microservices
 1. **Vehicle Edge Layer (Mobile Gateway):** Bridges the vehicle's **OBD-II port** via Bluetooth (ELM327). It performs initial edge processing to filter noise and manages an **Offline Queue** for data resilience during network drops.
