@@ -8,25 +8,24 @@
 
 > **A full-stack, containerized microservice architecture designed to ingest, store, and visualize high-frequency IoT GPS and sensor data in real-time.**
 
-*(Drop a hero screenshot of your main dashboard here!)*
-![Hero Dashboard Image](placeholder-hero-image.png)
+![Main Dashboard Overview](assets/dashboard_hero.png)
 
 ## 📖 Overview
-Built to handle the demands of modern data science and fleet management, this system bridges the gap between raw hardware telemetry and actionable operational intelligence. It features a robust REST API for data ingestion, a relational database structured for time-series geospatial data, and an interactive frontend dashboard for real-time monitoring.
+The Fleet Telemetry Command Center is an end-to-end data pipeline built to bridge the gap between raw hardware telemetry and actionable intelligence. It features a high-throughput REST API for data ingestion, a relational database optimized for time-series geospatial data, and an interactive dashboard for real-time driver monitoring.
 
 ## 📸 System Previews
 
 ### 1. Geospatial Trip Mapping (Folium Integration)
-*(Take a screenshot of the Folium map showing the blue route and start/end markers)*
-![Trip Mapping Screenshot](placeholder-map-image.png)
+Custom-engineered Folium integration to bypass Docker-WebGL limitations, rendering interactive OpenStreetMap routes with live start/end telemetry markers.
+![Geospatial Mapping](assets/folium_map.png)
 
 ### 2. Live Risk Analytics & Speed Tracking
-*(Take a screenshot of the Plotly gauges showing speed and driver risk scores)*
-![Risk Analytics Screenshot](placeholder-analytics-image.png)
+Deep-dive analytics showing real-time speed variations and acceleration profiles for driver behavior analysis.
+![Risk Analytics](assets/telemetry_analytics.png)
 
 ### 3. Mobile Telemetry Ingestion
-*(Take a screenshot of the GPSLogger Android app or your custom webhook setup)*
-![Mobile App Ingestion Screenshot](placeholder-mobile-image.png)
+Native mobile integration showing real-time data streaming from the vehicle to the FastAPI backend.
+![Mobile App Ingestion](assets/mobile_app.png)
 
 ## 🏗️ System Architecture
 
