@@ -1,15 +1,8 @@
-# Environments
+.venv/
 oh-env/
 venv/
 env/
-.env
-
-# Python
 __pycache__/
-*.py[cod]
-*$py.class
-
-# Docker/Database Data
+*.pyc
+.env
 postgres-data/
-pgdata/
-.DS_Store
