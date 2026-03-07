@@ -7,9 +7,10 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models.driver import Driver
-from services.ml_service import analyze_trip_and_explain
+from models.telemetry import TelemetryData
 from models.trip import Trip
 from security import get_current_driver
+from services.scoring_engine import calculate_trip_features, generate_risk_score
 
 router = APIRouter(prefix="/api/trips", tags=["trips"])
 
@@ -95,16 +96,25 @@ async def end_trip(
     trip.end_lat = payload.end_lat
     trip.end_lon = payload.end_lon
 
-    features, risk_score, risk_level, insights = analyze_trip_and_explain(payload.trip_id, db)
+    telemetry_points = (
+        db.query(TelemetryData)
+        .filter(TelemetryData.trip_id == payload.trip_id)
+        .order_by(TelemetryData.timestamp.asc())
+        .all()
+    )
+
+    features = calculate_trip_features(telemetry_points)
+    risk_score, risk_level = generate_risk_score(features)
+    insights: List[str] = []
 
     trip.distance = features["distance_km"]
     trip.duration = features["duration_minutes"]
-    trip.harsh_braking_count = features["harsh_braking_count"]
-    trip.rapid_accel_count = features["rapid_accel_count"]
-    trip.sharp_turn_count = features["sharp_turn_count"]
+    trip.harsh_braking_count = int(features["harsh_braking_count"])
+    trip.rapid_accel_count = int(features["rapid_accel_count"])
     trip.avg_speed_kph = features["avg_speed_kph"]
     trip.max_speed_kph = features["max_speed_kph"]
-    trip.night_driving_ratio = features["night_driving_ratio"]
+    trip.sharp_turn_count = 0
+    trip.night_driving_ratio = 0.0
     trip.risk_score = risk_score
     trip.risk_level = risk_level
     trip.insights = insights

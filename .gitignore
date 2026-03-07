@@ -1,20 +1,15 @@
-# Python
-.venv/
-__pycache__/
-*.pyc
+# Environments
+oh-env/
+venv/
+env/
 .env
-*.db
-*.sqlite3
 
-# Node / React Native
-mobile_app/node_modules/
-mobile_app/.expo/
-oh-env/
-.venv/
-node_modules/
-mobile_app/node_modules/
-oh-env/
-.venv/
-node_modules/
-mobile_app/node_modules/
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Docker/Database Data
+postgres-data/
+pgdata/
+.DS_Store

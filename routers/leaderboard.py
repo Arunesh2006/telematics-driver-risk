@@ -15,6 +15,7 @@ router = APIRouter(prefix="/api", tags=["leaderboard"])
 class LeaderboardEntry(BaseModel):
     driver_id: int
     name: str
+    email: str
     average_risk_score: float
     trip_count: int
 
@@ -25,13 +26,14 @@ async def get_leaderboard(db: Session = Depends(get_db)) -> List[LeaderboardEntr
         db.query(
             Driver.driver_id,
             Driver.name,
+            Driver.email,
             func.avg(Trip.risk_score).label("avg_risk_score"),
             func.count(Trip.trip_id).label("trip_count"),
         )
         .join(Trip, Trip.driver_id == Driver.driver_id)
         .filter(Trip.risk_score.isnot(None))
-        .group_by(Driver.driver_id, Driver.name)
-        .order_by(func.avg(Trip.risk_score).asc())
+        .group_by(Driver.driver_id, Driver.name, Driver.email)
+        .order_by(func.avg(Trip.risk_score).desc())
         .all()
     )
 
@@ -39,6 +41,7 @@ async def get_leaderboard(db: Session = Depends(get_db)) -> List[LeaderboardEntr
         LeaderboardEntry(
             driver_id=row.driver_id,
             name=row.name,
+            email=row.email,
             average_risk_score=float(row.avg_risk_score),
             trip_count=row.trip_count,
         )

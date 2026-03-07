@@ -1,20 +1,24 @@
-# TASK: INITIALIZE PHASE 18 (MOBILE ANALYTICS DASHBOARD)
-You are an autonomous AI coding agent. Your primary working directory for this task is `~/openhands-workspace/mobile_app`.
+# TASK: CODE CLEANUP AND PORTFOLIO POLISH (PHASE 43)
+The user is finalizing this full-stack telemetry project for their Computer Science and Data Science portfolio. We need to clean up the temporary debugging files and write a highly professional, recruiter-ready README.md.
 
-The backend now successfully returns `risk_score`, `risk_level`, and a list of `insights` (SHAP explanations) when a trip ends. I need you to build a dynamic, polished Mobile Analytics Dashboard in React Native to display this to the end user.
+### STEP 1: CODE CLEANUP
+1. Delete the temporary local debugging scripts from the root workspace. Specifically, delete `final_map_fix.py` and `create_live_trip.py`.
+2. Do not touch the actual application files inside the `frontend/` or `backend/` directories.
 
-1. Explore the `mobile_app` directory to find where the trip logic and UI are defined (likely `App.js` and `ApiService.js`).
-2. Update the "End Trip" logic: Ensure that when `POST /api/trips/end` is successfully called, the app captures the `risk_score`, `risk_level`, and `insights` from the JSON response.
-3. Build/Update a Post-Trip Summary UI (Modal or Screen):
-   - Prominently display the final `risk_score` dynamically.
-   - Color-code the UI based on `risk_level` (e.g., Green for "Low", Orange for "Medium", Red for "High").
-   - Create a dynamic list view to render the strings in the `insights` array. 
-   - *Crucial UI Polish:* The backend currently returns SHAP values with long decimals in the insight strings (e.g., "9.55000019"). Write a small Javascript regex/helper function in the frontend to find numbers in those insight strings and round them to 1 decimal place before displaying them to the user.
-4. Update the Trip History View: Modify the history UI (which fetches data via `GET /api/trips/{driver_id}`) so that each past trip dynamically displays its `risk_score` and `risk_level` in the list.
-5. Ensure the styling is modern, clean, and accessible using React Native `StyleSheet`.
+### STEP 2: THE PORTFOLIO POLISH (README.md)
+Create a highly professional `README.md` file in the root of the workspace. This will be the front page of the user's GitHub repository. It MUST include the following sections:
 
-Stop after completing these frontend UI updates.
----
+* **Project Title:** Something professional like "Real-Time Fleet Telemetry Command Center".
+* **Overview:** A strong summary explaining that this is a full-stack IoT/telemetry ingestion, storage, and visualization pipeline.
+* **Tech Stack:** Bullet points highlighting Python, FastAPI, PostgreSQL, SQLAlchemy, Streamlit, Folium, Docker, and Docker Compose.
+* **System Architecture:** Briefly explain how the FastAPI backend ingests GPS data, stores it in a relational PostgreSQL database, and how the Streamlit frontend connects directly to the DB for real-time analytics and geographic mapping.
+* **Key Technical Achievements:** * Built a live dashboard to monitor driver risk scores and vehicle telemetry.
+  * Overcame WebGL/Pydeck rendering limitations inside Docker by engineering an HTML-based Folium map integration.
+  * Containerized the entire microservice architecture using Docker Compose.
+* **Quick Start Guide:** Clear instructions on how someone else can clone this repo and run it using `docker-compose up --build`.
+
+### COMPLETION
+Save the `README.md` file. In your final message to the user, confirm that the workspace is clean and the README is ready for their GitHub.
 # Software Requirements (Telematics Driver-Risk Platform)
 
 **System Overview:** Design a **usage-based insurance telematics platform** that collects driving data via a smartphone app (and optional OBD-II Bluetooth dongle), computes driving behavior features, and outputs risk scores for each trip and driver. The system must support real-time ingestion of high-frequency sensor data (GPS, accelerometer, gyroscope, OBD metrics), scale to many users (e.g. 100k+ drivers with hundreds of requests/second【6†L33-L40】【26†L1-L4】), and comply with data privacy laws (explicit consent, limited retention)【21†L145-L153】【21†L206-L210】. Key goals include accurate risk scoring, user engagement (leaderboards, rewards), and secure, reliable operation.

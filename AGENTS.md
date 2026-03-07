@@ -38,6 +38,8 @@
 
 - Enhanced mobile OBDService with PID polling/parsing and mockable transport.
 - Added TelemetryQueue offline buffer and wired ApiService batch retries.
+- Improved mobile telemetry resilience with AsyncStorage-backed queue, exponential backoff sync, and API health polling with connection status updates.
+
 - Added Dockerfile for FastAPI container and docker-compose web service.
 - Added pytest API tests and updated requirements with pytest/requests.
 
@@ -51,4 +53,38 @@
 
 - Added services/ml_service.py for SHAP-based trip analysis and insights.
 - Extended Trip model with insights JSON and trip end responses return insights.
+
+
+- Added scripts/seed_phase20.py to seed 10 drivers and 100 trips with insights.
+- Updated dashboard.py with search, risk chart fix, and trip mapping tab.
+
+- Restructured Streamlit dashboard into multipage app with Home.py.
+- Added pages for leaderboard, driver analysis, and trip mapping.
+- Added Streamlit Trip Analytics page with telemetry charts and CSV export.
+- Added Streamlit Admin Settings page to store global engine rules in session state.
+
+
+
+- Added Dockerfile.backend/Dockerfile.frontend and updated docker-compose for backend+frontend with API_URL.
+- Mobile ApiService now reads EXPO_PUBLIC_API_URL from env with .env.example template.
+- Added pydantic to requirements.txt for explicit dependency coverage.
+
+- Updated database.py to use postgres host and added postgres healthcheck/depends_on in docker-compose.
+
+- Added seed_db.py at repo root to seed 10 drivers/vehicles and 100 trips for Phase 27.
+
+- Updated /api/leaderboard to return driver email and rank by highest average risk score.
+- Reworked Home.py Streamlit dashboard to call the leaderboard API and plot scores.
+- Added plotly to requirements for frontend visualization.
+
+- Upgraded Streamlit UI with high-tech dark theme, glassmorphism CSS, KPI metrics, Plotly gauges/radar charts, and pydeck trip mapping.
+- Added pydeck to requirements and frontend/.streamlit config for updated theme.
+
+- Added seed_gps.py to generate India-based GPS telemetry and update trip coordinates.
+- Trip Mapping page now queries TelemetryData for pydeck hex maps centered on telemetry.
+
+- Added single-point /api/telematics POST endpoint for live GPS ingestion.
+- Added create_live_trip.py script to fetch first driver and create live trip.
+
+- Updated create_live_trip.py to use REST API auth/vehicles/trips instead of direct DB.
 

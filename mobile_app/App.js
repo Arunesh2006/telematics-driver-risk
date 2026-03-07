@@ -201,6 +201,7 @@ const TripScreen = ({ driverId, onTripCompleted, onLogout }) => {
   const [loading, setLoading] = useState(false);
   const [currentSpeed, setCurrentSpeed] = useState(0);
   const [telemetryStatus, setTelemetryStatus] = useState({ queueSize: 0, isOffline: false });
+  const [connectionStatus, setConnectionStatus] = useState(ApiService.getConnectionStatus());
   const [summary, setSummary] = useState(null);
   const [summaryVisible, setSummaryVisible] = useState(false);
 
@@ -213,6 +214,12 @@ const TripScreen = ({ driverId, onTripCompleted, onLogout }) => {
     const unsubscribe = ApiService.subscribeTelemetryStatus(setTelemetryStatus);
     return () => unsubscribe?.();
   }, []);
+
+  useEffect(() => {
+    const unsubscribe = ApiService.subscribeConnectionStatus(setConnectionStatus);
+    return () => unsubscribe?.();
+  }, []);
+
 
   useEffect(() => {
     return () => stopTelemetry();
@@ -344,7 +351,8 @@ const TripScreen = ({ driverId, onTripCompleted, onLogout }) => {
     }
   };
 
-  const networkLabel = telemetryStatus.isOffline ? "Offline" : "Online";
+  const isOffline = telemetryStatus.isOffline || !connectionStatus?.isOnline;
+  const networkLabel = isOffline ? "Offline" : "Online";
   const tripRiskMeta = getRiskMeta(summary?.risk_level);
 
   return (

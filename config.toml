@@ -1,0 +1,7 @@
+
+[llm]
+
+model = "gemini/gemini-3-pro-preview"
+
+api_key = "AIzaSyBC5ERVximkvOjrflqpB5995SK3JEoCTIc"
+

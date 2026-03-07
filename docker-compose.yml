@@ -1,14 +1,27 @@
 version: "3.9"
 
 services:
-  web:
-    build: .
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
     ports:
       - "8000:8000"
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     environment:
       DATABASE_URL: postgresql://telematics_user:supersecretpassword@postgres:5432/telematics_db
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+    environment:
+      API_URL: http://backend:8000
   postgres:
     image: postgres:15
     environment:
@@ -17,3 +30,10 @@ services:
       POSTGRES_DB: telematics_db
     ports:
       - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U telematics_user -d telematics_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+

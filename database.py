@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-DATABASE_URL = "postgresql://telematics_user:supersecretpassword@localhost:5432/telematics_db"
+DATABASE_URL = "postgresql://telematics_user:supersecretpassword@postgres:5432/telematics_db"
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

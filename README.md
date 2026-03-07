@@ -1,0 +1,93 @@
+# 🛰️ Real-Time Fleet Telemetry Command Center
+
+![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-00a393.svg)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15.0+-336791.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.25+-FF4B4B.svg)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED.svg)
+
+> **A full-stack, containerized microservice architecture designed to ingest, store, and visualize high-frequency IoT GPS and sensor data in real-time.**
+
+*(Drop a hero screenshot of your main dashboard here!)*
+![Hero Dashboard Image](placeholder-hero-image.png)
+
+## 📖 Overview
+Built to handle the demands of modern data science and fleet management, this system bridges the gap between raw hardware telemetry and actionable operational intelligence. It features a robust REST API for data ingestion, a relational database structured for time-series geospatial data, and an interactive frontend dashboard for real-time monitoring.
+
+## 📸 System Previews
+
+### 1. Geospatial Trip Mapping (Folium Integration)
+*(Take a screenshot of the Folium map showing the blue route and start/end markers)*
+![Trip Mapping Screenshot](placeholder-map-image.png)
+
+### 2. Live Risk Analytics & Speed Tracking
+*(Take a screenshot of the Plotly gauges showing speed and driver risk scores)*
+![Risk Analytics Screenshot](placeholder-analytics-image.png)
+
+### 3. Mobile Telemetry Ingestion
+*(Take a screenshot of the GPSLogger Android app or your custom webhook setup)*
+![Mobile App Ingestion Screenshot](placeholder-mobile-image.png)
+
+## 🏗️ System Architecture
+
+The project is divided into three core Dockerized services:
+
+1. **FastAPI Backend (`/api`)**: High-throughput REST API that validates and ingests incoming JSON payloads from fleet vehicles/mobile devices.
+2. **PostgreSQL Database**: Relational storage utilizing SQLAlchemy ORM. The schema is normalized into `Drivers`, `Trips`, and `TelemetryData` (storing timestamped lat/lon, speed, and accelerometer data).
+3. **Streamlit Command Center**: A purely Pythonic frontend connected directly to the database, rendering dynamic Plotly gauges for speed/risk analysis and Folium-powered HTML maps for geospatial route tracing.
+
+## ✨ Key Features & Technical Achievements
+
+* **Robust Data Ingestion:** Engineered a `/api/telematics` endpoint capable of receiving continuous GPS streams and gracefully handling database session management.
+* **Geospatial Visualization Bypass:** Overcame standard WebGL/Pydeck rendering limitations inherent in strict Dockerized browser environments by implementing a resilient, HTML-compiled **Folium OpenStreetMap** integration.
+* **Dynamic Risk Scoring:** Implemented an analytics engine that calculates and visualizes real-time driver risk metrics using Plotly indicator gauges.
+* **Fully Containerized:** The entire stack is orchestrated via `docker-compose`, ensuring absolute environment parity across development and production.
+
+## 🚀 Quick Start Guide
+
+### Prerequisites
+* Docker and Docker Compose installed on your host machine.
+
+### 1. Build and Run the Stack
+Clone the repository and spin up the microservices:
+```bash
+git clone <your-repo-url>
+cd fleet-telemetry-dashboard
+docker-compose up --build -d
+```
+
+### 2. Seed the Database (Crucial)
+Out of the box, the database is empty. To populate it with synthetic drivers and realistic GPS trip data, run the seed script:
+```bash
+docker-compose exec backend python seed_gps.py
+```
+
+### 3. Access the Command Center
+Once seeded, open your browser and navigate to the Streamlit dashboard:
+* **URL:** `http://localhost:8501`
+
+Explore the **Trip Analytics** page to view driver speed gauges, or the **Trip Mapping** page to view the Folium-traced GPS routes.
+
+## 📡 API Reference
+To ingest live data from a physical device (like a phone running a GPS Webhook app), point the device to your host machine's IP address:
+
+**`POST /api/telematics`**
+```json
+{
+  "trip_id": 1,
+  "timestamp": "2026-03-07T14:30:00Z",
+  "latitude": 12.9716,
+  "longitude": 77.5946,
+  "speed": 45.2,
+  "accel_x": 0.01,
+  "accel_y": -0.05,
+  "accel_z": 9.81
+}
+```
+
+## 🛠️ Tech Stack Details
+* **Language:** Python 3
+* **API Framework:** FastAPI, Uvicorn, Pydantic
+* **Database & ORM:** PostgreSQL, SQLAlchemy, psycopg2
+* **Frontend:** Streamlit, Pandas
+* **Data Visualization:** Plotly Express, Folium, streamlit-folium
